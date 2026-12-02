@@ -20,35 +20,46 @@
                 </div>
             </div>
 
-            <!-- Profil Admin Card -->
+            <!-- Profil Card -->
             <div class="bg-slate-50 border border-slate-200/60 rounded-xl p-3 flex items-center gap-3 mb-6">
                 <div class="w-9 h-9 rounded-full bg-[#133B2C] text-white flex items-center justify-center text-xs font-bold">
                     {{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 1)) }}
                 </div>
                 <div class="overflow-hidden">
-                    <div class="text-xs font-bold text-slate-900 truncate">{{ auth()->user()->name ?? 'Admin Barbershop' }}</div>
-                    <div class="text-[11px] text-slate-400 capitalize">{{ auth()->user()->role ?? 'Administrator' }}</div>
+                    <div class="text-xs font-bold text-slate-900 truncate">{{ auth()->user()->name ?? 'Akun' }}</div>
+                    <div class="text-[11px] text-slate-400 capitalize">{{ auth()->user()->role ?? 'Customer' }}</div>
                 </div>
             </div>
 
             <!-- Navigasi Menu -->
             <nav class="space-y-1.5 text-sm font-medium">
-                <a href="{{ route('admin.dashboard') }}"
-                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.dashboard') ? 'bg-[#133B2C] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
-                    <span>Dashboard</span>
-                </a>
-                <a href="{{ route('admin.dashboard') }}"
-                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition">
-                    <span>Reservations</span>
-                </a>
-                <a href="{{ route('profile.edit') }}"
-                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('profile.*') ? 'bg-[#133B2C] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
-                    <span>Profil</span>
-                </a>
-                <a href="{{ route('admin.services') }}"
-                   class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.services') ? 'bg-[#133B2C] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
-                    <span>Services</span>
-                </a>
+                @if (auth()->user()->isAdmin())
+                    <a href="{{ route('admin.dashboard') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.dashboard') ? 'bg-[#133B2C] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="{{ route('profile.edit') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('profile.*') ? 'bg-[#133B2C] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
+                        <span>Profil</span>
+                    </a>
+                    <a href="{{ route('admin.services') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('admin.services') ? 'bg-[#133B2C] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
+                        <span>Services</span>
+                    </a>
+                @else
+                    <a href="{{ route('customer.home') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('customer.home') ? 'bg-[#133B2C] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
+                        <span>Beranda</span>
+                    </a>
+                    <a href="{{ route('customer.catalog') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('customer.catalog') ? 'bg-[#133B2C] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
+                        <span>Katalog</span>
+                    </a>
+                    <a href="{{ route('profile.edit') }}"
+                       class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl transition {{ request()->routeIs('profile.*') ? 'bg-[#133B2C] text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100' }}">
+                        <span>Profil</span>
+                    </a>
+                @endif
             </nav>
         </div>
 
@@ -66,7 +77,7 @@
             <div class="text-xs text-slate-500 flex items-center gap-2">
                 <span>Studio Management</span>
                 <span>&rsaquo;</span>
-                <strong class="text-slate-900">Administration Portal</strong>
+                <strong class="text-slate-900">{{ auth()->user()->isAdmin() ? 'Administration Portal' : 'Akun Pelanggan' }}</strong>
             </div>
             <div class="flex items-center gap-2.5">
                 <div class="w-8 h-8 rounded-full bg-[#133B2C] text-white text-xs font-bold flex items-center justify-center">A</div>
