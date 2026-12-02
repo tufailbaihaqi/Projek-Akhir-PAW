@@ -23,7 +23,9 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return redirect()->route('admin.dashboard');
+            return return auth()->user()->isAdmin()                    
+                ? redirect()->route('admin.dashboard')
+                : redirect()->route('customer.home'); 
         }
 
         return back()->withErrors(['email' => 'Email atau kata sandi tidak sesuai.'])->onlyInput('email');
