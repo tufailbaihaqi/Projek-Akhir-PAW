@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class CustomerHomeController extends Controller
 {
-    /
+    
     public function index()
     {
         $user = Auth::user();
