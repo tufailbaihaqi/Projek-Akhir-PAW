@@ -22,6 +22,7 @@
                     @if(auth()->user()->isAdmin())
                         <a href="{{ route('admin.dashboard') }}" class="text-xs font-semibold px-3.5 py-2 rounded-xl bg-emerald-50 text-emerald-800">Panel Admin</a>
                     @endif
+                        <a href="{{ route('customer.home') }}" class="text-xs font-semibold text-slate-600 hover:text-slate-900">Beranda</a>
                     <form action="{{ route('logout') }}" method="POST">
                         @csrf
                         <button type="submit" class="text-xs font-semibold text-red-600 hover:underline">Keluar</button>
