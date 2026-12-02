@@ -56,4 +56,20 @@
             @csrf
             <button type="submit" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-red-600 hover:bg-red-50 transition">
                 <span>&larr; Log Out</span>
+<<<<<<< HEAD
             </button>
+=======
+            </button>
+
+        </form>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 p-8 min-h-screen">
+        @yield('content')
+    </main>
+
+</div>
+</body>
+</html>
+>>>>>>> a96a0ed (Implement admin services CRUD)
