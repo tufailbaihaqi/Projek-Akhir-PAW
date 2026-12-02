@@ -23,7 +23,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
-            return return auth()->user()->isAdmin()                    
+            return auth()->user()->isAdmin()                    
                 ? redirect()->route('admin.dashboard')
                 : redirect()->route('customer.home'); 
         }
