@@ -5,10 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\ProfileController;
-
-Route::get('/', function () {
-    return redirect()->route('login');
-});
+use App\Http\Controllers\CustomerBookingController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -34,3 +31,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
 });
+Route::get('/', [CustomerBookingController::class, 'index'])->name('customer.catalog');
+
+Route::post('/booking', [CustomerBookingController::class, 'store'])->name('customer.booking.store');
