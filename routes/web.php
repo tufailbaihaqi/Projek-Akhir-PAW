@@ -20,12 +20,9 @@ Route::prefix('admin')->middleware('auth')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'dashboard'])->name('dashboard');
     Route::patch('/bookings/{booking}/status', [AdminDashboardController::class, 'updateBookingStatus'])->name('bookings.status');
     Route::get('/services', [ServiceController::class, 'index'])->name('services');
-<<<<<<< HEAD
-=======
     Route::post('/services', [ServiceController::class, 'store'])->name('services.store');
     Route::put('/services/{service}', [ServiceController::class, 'update'])->name('services.update');
     Route::delete('/services/{service}', [ServiceController::class, 'destroy'])->name('services.destroy');
->>>>>>> a96a0ed (Implement admin services CRUD)
 });
 
 Route::middleware('auth')->group(function () {
@@ -33,6 +30,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::put('/profil', [ProfileController::class, 'update'])->name('profile.update');
 });
-Route::get('/', [CustomerBookingController::class, 'index'])->name('customer.catalog');
 
+Route::get('/', [CustomerBookingController::class, 'index'])->name('customer.catalog');
 Route::post('/booking', [CustomerBookingController::class, 'store'])->name('customer.booking.store');
