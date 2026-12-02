@@ -1,4 +1,5 @@
-@extends('layouts.admin')
+@extends(auth()->user()->isAdmin() ? 'layouts.admin' : 'layouts.customer')
+
 @section('title', 'Profil')
 
 @section('content')
